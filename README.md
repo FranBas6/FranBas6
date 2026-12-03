@@ -10,7 +10,7 @@ Full stack Software Developer in Spain. I build a SaaS TMS for transport compani
 
 #### Personal projects
 
-- **[YourFavs](https://github.com/FranBas6/YourFavs)** ([demo](https://yourfavs.netlify.app)): track films and TV series episode by episode and share them with friends.
+- **[YourFavs](https://github.com/FranBas6/YourFavs)** ([demo](https://yourfavs.app)): track films and TV series episode by episode and share them with friends.
 - **[OnMyMind](https://github.com/FranBas6/OnMyMind)** ([demo](https://onmymind.pages.dev/)): offline-first lists for tasks, shopping and notes, shared in real time.
 
 #### Stack

@@ -9,11 +9,11 @@ const PADDING_X = 14;
 const DOT_SPACE = 16;
 
 const GROUPS = [
-    { label: 'Backend', color: '#82aaff', items: ['Laravel', 'PHP', 'Livewire', 'MariaDB', 'PostgreSQL'] },
+    { label: 'Backend', color: '#82aaff', items: ['Laravel', 'PHP', 'Livewire', 'MariaDB', 'PostgreSQL', 'Supabase'] },
     { label: 'Mobile', color: '#c3e88d', items: ['Flutter', 'Dart', 'Firebase'] },
-    { label: 'Frontend', color: '#ffcb6b', items: ['TypeScript', 'JavaScript', 'React', 'Astro', 'Tailwind CSS'] },
+    { label: 'Frontend', color: '#ffcb6b', items: ['TypeScript', 'JavaScript', 'React', 'TanStack', 'Astro', 'Tailwind CSS'] },
     { label: 'AI', color: '#c792ea', items: ['LLMs', 'OCR', 'Google ML Kit', 'Claude Code', 'MCP'] },
-    { label: 'Quality & tools', color: '#f78c6c', items: ['PHPUnit', 'Vitest', 'pgTAP', 'Git', 'Docker'] },
+    { label: 'Quality & tools', color: '#f78c6c', items: ['PHPUnit', 'Vitest', 'pgTAP', 'Sentry', 'Git', 'Docker', 'Cloudflare'] },
 ];
 
 const TEXT_WIDTHS = {
@@ -21,19 +21,19 @@ const TEXT_WIDTHS = {
     Firebase: 61, TypeScript: 77.7, JavaScript: 75.1, React: 42, Astro: 39, 'Tailwind CSS': 92.5,
     LLMs: 36.6, OCR: 31.8, 'Google ML Kit': 97.5, 'Claude Code': 91.9, MCP: 33.1, PHPUnit: 59.7,
     Vitest: 42.4, pgTAP: 45.5, Git: 21.2, Docker: 50.5, Backend: 61.1, Mobile: 47.9, Frontend: 64.7,
-    AI: 13.8, 'Quality & tools': 103.3,
+    AI: 13.8, 'Quality & tools': 103.3, Supabase: 71.2, Cloudflare: 75.6, Sentry: 47.8, TanStack: 66.7,
 };
 
 const escape = (text) => text.replace(/&/g, '&amp;');
 
-const layoutPills = () => {
+const wrapPills = (rowWidth) => {
     const pills = [];
     let x = 0;
     let y = 0;
     for (const group of GROUPS) {
         for (const item of group.items) {
             const width = TEXT_WIDTHS[item] + PADDING_X * 2 + DOT_SPACE;
-            if (x > 0 && x + width > WIDTH) {
+            if (x > 0 && x + width > rowWidth) {
                 x = 0;
                 y += PILL_HEIGHT + GAP;
             }
@@ -42,6 +42,15 @@ const layoutPills = () => {
         }
     }
     return { pills, height: y + PILL_HEIGHT };
+};
+
+const layoutPills = () => {
+    const widest = wrapPills(WIDTH);
+    let rowWidth = WIDTH;
+    while (rowWidth > 0 && wrapPills(rowWidth - 1).height === widest.height) {
+        rowWidth--;
+    }
+    return wrapPills(rowWidth);
 };
 
 const render = (fontBase64) => {
@@ -61,7 +70,8 @@ const render = (fontBase64) => {
   </g>`).join('\n  ');
     const totalHeight = legendY + 8;
     const names = GROUPS.flatMap((group) => group.items).join(', ');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${WIDTH + 2} ${totalHeight + 2}" width="${WIDTH + 2}" height="${totalHeight + 2}" role="img" aria-labelledby="title">
+    const contentWidth = Math.ceil(Math.max(...pills.map((pill) => pill.x + pill.width)));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${contentWidth + 2} ${totalHeight + 2}" width="${contentWidth + 2}" height="${totalHeight + 2}" role="img" aria-labelledby="title">
   <title id="title">Stack: ${escape(names)}</title>
   <style>
     @font-face { font-family: 'Manrope'; src: url(data:font/woff2;base64,${fontBase64}) format('woff2'); font-weight: 200 800; }

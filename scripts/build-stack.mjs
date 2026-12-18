@@ -70,8 +70,7 @@ const render = (fontBase64) => {
   </g>`).join('\n  ');
     const totalHeight = legendY + 8;
     const names = GROUPS.flatMap((group) => group.items).join(', ');
-    const contentWidth = Math.ceil(Math.max(...pills.map((pill) => pill.x + pill.width)));
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${contentWidth + 2} ${totalHeight + 2}" width="${contentWidth + 2}" height="${totalHeight + 2}" role="img" aria-labelledby="title">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${WIDTH + 2} ${totalHeight + 2}" width="${WIDTH + 2}" height="${totalHeight + 2}" role="img" aria-labelledby="title">
   <title id="title">Stack: ${escape(names)}</title>
   <style>
     @font-face { font-family: 'Manrope'; src: url(data:font/woff2;base64,${fontBase64}) format('woff2'); font-weight: 200 800; }

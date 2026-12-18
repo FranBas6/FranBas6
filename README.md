@@ -15,4 +15,4 @@ Full stack Software Developer in Spain. I build a SaaS TMS for transport compani
 
 #### Stack
 
-<img src="stack.svg" alt="Laravel, PHP, Livewire, MariaDB, PostgreSQL, Flutter, Dart, Firebase, TypeScript, JavaScript, React, Astro, Tailwind CSS, LLMs, OCR, Google ML Kit, Claude Code, MCP, PHPUnit, Vitest, pgTAP, Git and Docker" width="100%">
+<img src="stack.svg" alt="Laravel, PHP, Livewire, MariaDB, PostgreSQL, Supabase, Flutter, Dart, Firebase, TypeScript, JavaScript, React, TanStack, Astro, Tailwind CSS, LLMs, OCR, Google ML Kit, Claude Code, MCP, PHPUnit, Vitest, pgTAP, Sentry, Git, Docker and Cloudflare" width="100%">

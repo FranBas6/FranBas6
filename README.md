@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.svg" alt="Francisco José Bas Guil · Full stack Software Developer, with my GitHub activity on the monitor" width="100%">
+  <img src="banner.svg?v=1797844049" alt="Francisco José Bas Guil · Full stack Software Developer, with my GitHub activity on the monitor" width="100%">
 </p>
 
 ### Hi, I'm Fran

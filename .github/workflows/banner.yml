@@ -35,6 +35,8 @@ jobs:
             echo "Banner unchanged."
             exit 0
           fi
+          sed -i -E "s/banner\.svg(\?v=[0-9]+)?\"/banner.svg?v=$(date +%s)\"/" README.md
+          git add README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --quiet --message "Refresh banner stats"

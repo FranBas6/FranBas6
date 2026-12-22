@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/FranBas6/FranBas6/refs/heads/main/banner.svg?v=1797947958" alt="Pixel art banner: Francisco José Bas Guil, full stack Software Developer, coding at night with his border collie, and his live GitHub stats" width="100%">
+  <img src="https://raw.githubusercontent.com/FranBas6/FranBas6/refs/heads/main/banner.svg?v=1797980751" alt="Pixel art banner: Francisco José Bas Guil, full stack Software Developer, coding at night with his border collie, and his live GitHub stats" width="100%">
 </p>
 
 ### Hi, I'm Fran
